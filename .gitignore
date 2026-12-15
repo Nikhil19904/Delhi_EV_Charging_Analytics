@@ -1,0 +1,25 @@
+# Python environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Raw dataset - do not publish until licence is verified
+data/raw/
+
+data/interim/*.csv
