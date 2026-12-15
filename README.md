@@ -1,5 +1,9 @@
 # Delhi EV Charging Network & Energy Demand Analytics
 
+<p align="center">
+  <img src="./project-banner.svg" width="100%" alt="Delhi EV Charging Network and Energy Demand Analytics project banner">
+</p>
+
 > **Project status:** In progress  
 > **Portfolio focus:** Data Analytics
 
