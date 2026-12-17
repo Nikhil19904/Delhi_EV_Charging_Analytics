@@ -1,5 +1,7 @@
+
 # Python environment
 venv/
+.venv/
 __pycache__/
 *.py[cod]
 
@@ -8,7 +10,11 @@ __pycache__/
 
 # Environment variables and secrets
 .env
-.streamlit/secrets.toml
+.env.*
+!.env.example
+.streamlit/
+**/.streamlit/
+secrets.toml
 
 # IDE
 .vscode/
@@ -19,7 +25,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Raw dataset - do not publish until licence is verified
+# Raw dataset
 data/raw/
-
 data/interim/*.csv
+
+# All project datasets and external geographic files
+data/
