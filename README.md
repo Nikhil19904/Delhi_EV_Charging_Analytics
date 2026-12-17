@@ -169,7 +169,9 @@ Future versions may incorporate reliable session-level or energy-consumption dat
 
 ## Screenshots
 
-Dashboard screenshots will be added after the final UI review and deployment preparation.
+### Executive Overview
+
+![Delhi EV Charging Analytics — Executive Overview](assets/screenshots/executive-overview.png)
 
 ## Disclaimer
 
