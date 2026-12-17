@@ -171,7 +171,7 @@ Future versions may incorporate reliable session-level or energy-consumption dat
 
 ### Executive Overview
 
-![Delhi EV Charging Analytics — Executive Overview](assets/screenshots/executive-overview.png)
+![Delhi EV Charging Analytics — Executive Overview](streamlit_app/assets/screenshots/executive-overview.png)
 
 ## Disclaimer
 
