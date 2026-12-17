@@ -4,71 +4,173 @@
   <img src="./project-banner.svg" width="100%" alt="Delhi EV Charging Network and Energy Demand Analytics project banner">
 </p>
 
+<p align="center">
+  <strong>EV Infrastructure Intelligence Platform</strong><br>
+  An interactive analytics project exploring Delhi's public EV charging infrastructure.
+</p>
+
 > **Project status:** In progress  
-> **Portfolio focus:** Data Analytics
+> **Portfolio focus:** Data Analytics  
+> **Primary application:** Streamlit + MySQL
 
 ## Overview
 
-This project explores Delhi's electric-vehicle (EV) charging network and charging-energy demand. The goal is to turn charging-station and usage data into clear, evidence-based insights that can support network planning and operational decisions.
+Delhi EV Charging Network & Energy Demand Analytics is a data analytics portfolio project focused on understanding the distribution and characteristics of electric-vehicle charging infrastructure in Delhi.
 
-## Objectives
+The project uses data preparation, Python analysis, MySQL and interactive dashboards to explore where charging locations are listed and how the available infrastructure is distributed across operators, districts, networks, connector types and power-capacity categories.
 
-- Understand the available EV charging dataset and its structure.
-- Assess charging-network coverage and geographic distribution.
-- Explore charging activity and energy-demand patterns where the available fields support them.
-- Use SQL and Python to clean, transform, and analyze the data.
-- Build an interactive Power BI dashboard.
-- Develop a Streamlit application to present selected analysis interactively.
-- Communicate findings and practical recommendations supported by the data.
+**Important scope note:** The current dataset represents charging-station infrastructure listings. It does not contain verified live charging sessions, electricity consumption, utilization, revenue or customer transaction records. Therefore, the current analysis describes infrastructure availability and listed technical attributes; it does not measure actual energy demand or station usage.
 
-## Planned Technology Stack
+## Project Objectives
 
-- **SQL:** MySQL
-- **Python:** Pandas, NumPy, Matplotlib, Seaborn
-- **Dashboard:** Power BI
-- **Interactive app:** Streamlit
-- **Development:** Jupyter Notebook / Google Colab
+- Understand and validate the available EV charging infrastructure dataset.
+- Prepare and analyze records relevant to Delhi.
+- Explore geographic and district-level distribution.
+- Compare listed operators and charging networks.
+- Analyze AC/DC charging-point composition and listed power-capacity categories.
+- Use MySQL to organize and query the analytical dataset.
+- Present findings through an interactive Streamlit dashboard.
+- Communicate data limitations clearly and make evidence-based observations.
 
-The final toolset and analysis will be confirmed against the validated dataset.
+## Technology Stack
 
-## Project Workflow
+| Area | Tools |
+|---|---|
+| Data analysis | Python, Pandas, NumPy |
+| Visualization | Plotly, Matplotlib, Seaborn |
+| Database | MySQL |
+| Interactive dashboard | Streamlit |
+| Notebooks | Jupyter Notebook |
+| Database connector | mysql-connector-python |
 
-1. Data understanding and source validation
-2. Data cleaning and preparation
-3. Exploratory data analysis with Python
-4. SQL analysis and business questions
-5. Power BI dashboard
-6. Streamlit application
-7. Documentation, findings, and portfolio presentation
+## Streamlit Dashboard
+
+The Streamlit application provides a dark-themed, interactive interface backed by MySQL.
+
+### Dashboard pages
+
+1. **Executive Overview** — infrastructure KPIs, operator and district distribution, AC/DC points, power categories, data coverage and filtered data export.
+2. **Operator Analysis** — operator-level infrastructure analysis.
+3. **District Analysis** — district-level distribution analysis.
+4. **Power Analysis** — analysis of listed charging power capacity.
+5. **Connector Analysis** — connector and charging-point analysis.
+6. **Access & Pricing Analysis** — available access and pricing attributes.
+7. **Network Analysis** — charging network comparisons.
+
+The Executive Overview includes interactive district, operator and network filters. Dashboard metrics are based on the records and fields available in the MySQL view.
 
 ## Repository Structure
 
 ```text
 Delhi_EV_Charging_Analytics/
+├── .gitignore
+├── README.md
+├── project-banner.svg
 ├── notebooks/
-│   └── Data_Understanding.ipynb
-├── requirements.txt
-└── .gitignore
+│   ├── Data_Understanding.ipynb
+│   ├── Business_Insights.ipynb
+│   └── Business_Insights.html
+└── streamlit_app/
+    ├── app.py
+    ├── config.py
+    ├── requirements.txt
+    ├── components/
+    │   ├── charts.py
+    │   ├── kpi_cards.py
+    │   └── sidebar.py
+    ├── database/
+    │   └── db_connection.py
+    └── pages/
+        ├── opearator_analysis.py
+        ├── district_analysis.py
+        ├── power_analysis.py
+        ├── connector_analysis.py
+        ├── access_pricing_analysis.py
+        └── network_analysis.py
 ```
 
-This structure reflects the repository's current contents. Additional folders and deliverables will be added as the project progresses.
+Dataset files, local secrets, virtual environments and Python cache files are excluded from version control.
 
-## Current Progress
+## Run the Streamlit Application Locally
 
-- [x] Initial repository created
-- [x] Data-understanding notebook added
-- [ ] Dataset validation and documentation
-- [ ] Data cleaning and preparation
-- [ ] Exploratory data analysis
-- [ ] SQL analysis
-- [ ] Power BI dashboard
-- [ ] Streamlit application
-- [ ] Final findings and recommendations
+### 1. Clone the repository
 
-## Data & Results
+```bash
+git clone https://github.com/Nikhil19904/Delhi_EV_Charging_Analytics.git
+cd Delhi_EV_Charging_Analytics
+```
 
-Dataset details, data-source attribution, validated metrics, dashboard screenshots, and final findings will be added after the corresponding project stages are completed. No results are presented as final while the analysis is still in progress.
+### 2. Create and activate a virtual environment
+
+Windows PowerShell:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r streamlit_app/requirements.txt
+```
+
+### 4. Configure MySQL credentials
+
+Create this local file:
+
+`streamlit_app/.streamlit/secrets.toml`
+
+Add your own MySQL connection values:
+
+```toml
+[mysql]
+host = "YOUR_MYSQL_HOST"
+port = 3306
+database = "delhi_ev_analytics"
+username = "YOUR_MYSQL_USERNAME"
+password = "YOUR_MYSQL_PASSWORD"
+```
+
+Do not commit this file or share database credentials publicly. The application expects the MySQL database and the `vw_delhi_core` view to be prepared before it can load dashboard data.
+
+### 5. Start the dashboard
+
+Run from the repository root:
+
+```bash
+streamlit run streamlit_app/app.py
+```
+
+## Data, Validation & Limitations
+
+- The analytical dashboard currently works with a Delhi core view containing approximately 1,060 records.
+- The original and intermediate datasets are not included in this repository.
+- Data-source attribution, redistribution rights and licensing must be verified before publishing or sharing source data.
+- Missing or incomplete fields may limit some comparisons.
+- Infrastructure listings should not be interpreted as proof that a station is currently operational or available.
+- Listed power capacity and connector information do not establish actual electricity delivered or charging demand.
+
+Future versions may incorporate reliable session-level or energy-consumption data, if an appropriately licensed and validated source becomes available.
+
+## Current Project Progress
+
+- [x] Initial repository and project banner
+- [x] Data-understanding notebook
+- [x] Business-insights notebook
+- [x] MySQL-backed Streamlit application
+- [x] Executive Overview and six analytical pages
+- [x] Core dashboard components, filters and data export
+- [x] GitHub repository updated with application code
+- [ ] Final UI/UX review and refinements
+- [ ] Performance and code-quality optimization
+- [ ] Dashboard screenshots and final documentation
+- [ ] Streamlit deployment and deployment verification
+
+## Screenshots
+
+Dashboard screenshots will be added after the final UI review and deployment preparation.
 
 ## Disclaimer
 
-This is an independent portfolio project for learning and demonstrating data-analysis skills. Conclusions will be limited to what the selected dataset can reliably support.
+This is an independent learning and portfolio project. It is not an official government or charging-network report. Findings and recommendations must be interpreted within the scope, quality and limitations of the available dataset.
