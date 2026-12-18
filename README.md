@@ -237,31 +237,31 @@ streamlit run streamlit_app/app.py
 
 ## 8. Dataset Sources, Attribution & Licensing
 
-### Primary EV charging-station dataset
+### Primary EV charging infrastructure dataset
 
-The primary dataset used for this project is attributed to the **India EV Charging Stations** merged dataset maintained by **Reclaim Chennai / EV Charge India**.
+The project source reference is the Zenodo record **Integrated Electric Vehicle (EV) Charging Infrastructure Dataset (India)**.
 
-- **Dataset repository:** [reclaimchennai/india-ev-charging-dataset](https://github.com/reclaimchennai/india-ev-charging-dataset)
-- **CSV file:** [data/charging_stations.csv](https://github.com/reclaimchennai/india-ev-charging-dataset/blob/main/data/charging_stations.csv)
-- **Source documentation:** [SOURCES.md](https://github.com/reclaimchennai/india-ev-charging-dataset/blob/main/SOURCES.md)
-- **Licence:** [Open Database License (ODbL) v1.0](https://github.com/reclaimchennai/india-ev-charging-dataset/blob/main/LICENSE)
-- **Maintainer attribution:** EV Charge India dataset — [ev.reclaim.city](https://ev.reclaim.city), maintained by Reclaim Chennai.
-- **Published snapshot described by source:** 1 December 2026; 30,601 merged station records across India.
+- **Zenodo record:** https://zenodo.org/records/18818786
+- **DOI:** [10.5281/zenodo.18818786](https://doi.org/10.5281/zenodo.18818786)
+- **Dataset title:** Integrated Electric Vehicle (EV) Charging Infrastructure Dataset (India)
+- **Contributors listed in the record:** Apurv Gupta, Harsh Mishra, Abhigyan Pandey, Vivek Raj and Vivek Kumar Thakur
+- **Licence shown in the record:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 
-The source repository reports 30,601 records overall and 1,070 records for NCT of Delhi. These figures match the corresponding row counts used in this project and make this the identified source for the dataset. The exact local CSV file has not been byte-for-byte compared with the upstream file, so small differences from cleaning, column selection or snapshot updates may exist.
+**Suggested attribution:** Gupta, A., Mishra, H., Pandey, A., Raj, V., & Thakur, V. K. *Integrated Electric Vehicle (EV) Charging Infrastructure Dataset (India).* Zenodo. https://doi.org/10.5281/zenodo.18818786
 
-**Attribution statement**
+The Zenodo record describes a geospatial dataset of EV charging-station locations for several Indian cities, prepared by preprocessing, harmonizing and validating information from multiple sources.
 
-> EV Charge India dataset — ev.reclaim.city, maintained by Reclaim Chennai. The dataset incorporates information from MG eHUB, BESCOM EV Mithra, ChargeZone, Kia/Numocity, Ather Grid, chargeMOD, Electriva, Relux Electric, Bolt.Earth, OpenChargeMap, OpenStreetMap contributors and MeeTicket. See the upstream [SOURCES.md](https://github.com/reclaimchennai/india-ev-charging-dataset/blob/main/SOURCES.md) for source-level attribution.
+**Local-file verification note:** The Zenodo record is the source reference supplied for this project. The exact local file `data/raw/charging_stations.csv` has not yet been compared against the files and version deposited in that Zenodo record. Therefore, the local row counts and any transformations should not be presented as a verified exact match until that comparison is completed.
 
-**ODbL obligations:** The upstream repository publishes its merged database under ODbL v1.0. When publicly using or redistributing an adapted database, provide the required attribution, make the applicable licence clear, and comply with the ODbL share-alike requirements. Individual upstream feeds may have their own terms; consult the source-level documentation before separately redistributing source material.
+### Licence and reuse
+
+The Zenodo record displays **CC BY 4.0**. This licence generally permits sharing and adaptation, including commercial use, provided appropriate credit is given, a link to the licence is supplied, and changes are indicated. Check the record's files and any accompanying notices for third-party material or additional conditions before redistributing it.
 
 ### Geographic boundary reference
 
 The data-understanding notebook also references the [DataMeet Maps repository](https://github.com/datameet/maps) for the `States/Admin2.shp` boundary reference. Check the applicable file-level licence and attribution terms before redistributing that boundary data.
 
 For the detailed provenance record and verification notes, see [`docs/DATA_SOURCE_AND_LICENCE.md`](docs/DATA_SOURCE_AND_LICENCE.md).
-
 ## 9. Data Notes & Limitations
 
 - The original source dataset contains 30,601 records; the Delhi subset contains 1,070 records.
