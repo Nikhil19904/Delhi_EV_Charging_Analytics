@@ -4,8 +4,7 @@ import streamlit as st
 
 def render_filters(data):
 
-    st.sidebar.divider()
-    st.sidebar.subheader("Dashboard Filters")
+    st.markdown("### Dashboard Filters")
 
     districts = sorted({
         row["district"]
@@ -25,20 +24,28 @@ def render_filters(data):
         if row["network"]
     })
 
-    selected_districts = st.sidebar.multiselect(
-        "Select Districts",
-        districts
-    )
+    col1, col2, col3 = st.columns(3)
 
-    selected_operators = st.sidebar.multiselect(
-        "Select Operators",
-        operators
-    )
+    with col1:
+        selected_districts = st.multiselect(
+            "Select Districts",
+            districts,
+            key="filter_districts"
+        )
 
-    selected_networks = st.sidebar.multiselect(
-        "Select Networks",
-        networks
-    )
+    with col2:
+        selected_operators = st.multiselect(
+            "Select Operators",
+            operators,
+            key="filter_operators"
+        )
+
+    with col3:
+        selected_networks = st.multiselect(
+            "Select Networks",
+            networks,
+            key="filter_networks"
+        )
 
     return (
         selected_districts,

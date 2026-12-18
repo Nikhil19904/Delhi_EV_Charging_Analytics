@@ -131,13 +131,62 @@ header {
     max-width: 1450px;
 }
 
+/* Hide the old Streamlit sidebar */
 [data-testid="stSidebar"] {
-    background-color: #111C2E;
-    border-right: 1px solid #263449;
+    display: none;
 }
 
-[data-testid="stSidebar"] * {
+/* Top navigation brand */
+.top-brand {
+    font-size: 19px;
+    font-weight: 750;
     color: #F8FAFC;
+    white-space: nowrap;
+    padding: 8px 0;
+    letter-spacing: -0.3px;
+}
+
+.top-brand span {
+    color: #34D399;
+}
+
+/* Navigation radio buttons */
+div[data-testid="stRadio"] > label {
+    display: none;
+}
+
+div[role="radiogroup"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+div[role="radiogroup"] label {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 7px 10px;
+    color: #CBD5E1;
+    transition: all 0.2s ease;
+}
+
+div[role="radiogroup"] label:hover {
+    background: #263449;
+    border-color: #34D399;
+}
+
+div[role="radiogroup"] label p {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.top-nav-wrapper {
+    background: #111C2E;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin: 0 0 25px 0;
 }
 
 .dashboard-title {
@@ -244,65 +293,126 @@ div[data-testid="stAlert"] {
 
 
 # ==========================================
-# SIDEBAR NAVIGATION
+# TOP NAVIGATION BAR
 # ==========================================
 
-with st.sidebar:
+NAV_ITEMS = [
+    "Executive Overview",
+    "Operator Analysis",
+    "District Analysis",
+    "Power Analysis",
+    "Connector Analysis",
+    "Access & Pricing",
+    "Network Analysis"
+]
 
-    st.markdown("## ⚡ EV INTELLIGENCE")
-    st.caption("INFRASTRUCTURE ANALYTICS")
+NAV_LABELS = {
+    "Executive Overview": "Overview",
+    "Operator Analysis": "Operators",
+    "District Analysis": "Districts",
+    "Power Analysis": "Power",
+    "Connector Analysis": "Connectors",
+    "Access & Pricing": "Access",
+    "Network Analysis": "Network"
+}
 
-    st.divider()
+if "top_nav" not in st.session_state:
+    st.session_state.top_nav = NAV_ITEMS[0]
 
-    selected_page = st.radio(
-        "NAVIGATION",
-        [
-            "Executive Overview",
-            "Operator Analysis",
-            "District Analysis",
-            "Power Analysis",
-            "Connector Analysis",
-            "Access & Pricing",
-            "Network Analysis"
-        ],
-        index=0
+
+def select_page(page):
+    st.session_state.top_nav = page
+
+
+# Navbar CSS
+st.markdown("""
+<style>
+.top-brand {
+    font-size: 19px;
+    font-weight: 800;
+    color: #F8FAFC;
+    white-space: nowrap;
+}
+
+.top-brand span {
+    color: #34D399;
+}
+
+div[data-testid="stButton"] button {
+    min-height: 42px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+    padding: 5px 7px;
+    transition: all 0.2s ease;
+}
+
+div[data-testid="stButton"] button[kind="secondary"] {
+    background: #111C2E;
+    color: #CBD5E1;
+    border: 1px solid #263449;
+}
+
+div[data-testid="stButton"] button[kind="secondary"]:hover {
+    background: #263449;
+    color: #34D399;
+    border-color: #34D399;
+}
+
+div[data-testid="stButton"] button[kind="primary"] {
+    background: #263449;
+    color: #34D399;
+    border: 1px solid #34D399;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# Horizontal Navbar
+nav_columns = st.columns(
+    [2.1, 1.05, 1.05, 1.0, 0.85, 1.1, 0.8, 0.9, 0.95],
+    vertical_alignment="center"
+)
+
+with nav_columns[0]:
+    st.markdown(
+        '<div class="top-brand">⚡ DELHI EV '
+        '<span>ANALYTICS</span></div>',
+        unsafe_allow_html=True
     )
 
-    st.divider()
+for index, page in enumerate(NAV_ITEMS, start=1):
+    with nav_columns[index]:
+        st.button(
+            NAV_LABELS[page],
+            key=f"nav_{index}",
+            type=(
+                "primary"
+                if st.session_state.top_nav == page
+                else "secondary"
+            ),
+            use_container_width=True,
+            on_click=select_page,
+            args=(page,)
+        )
 
-    st.caption("PROJECT INFORMATION")
-    st.markdown("**Delhi EV Charging Network**")
-    st.caption("Data coverage: Delhi core")
-    st.caption("Records: 1,060")
-
-    st.divider()
-
-    st.markdown("### DATABASE STATUS")
-
-    if st.button("Test MySQL Connection"):
-
+with nav_columns[8]:
+    if st.button(
+        "Test DB",
+        key="test_db_nav",
+        use_container_width=True
+    ):
         connection = get_db_connection()
 
         if connection:
-            st.success("MySQL Connected Successfully!")
+            st.success("Connected")
             connection.close()
         else:
-            st.error("Connection Failed")
+            st.error("Failed")
 
-
-# ==========================================
-# MAIN HEADER
-# ==========================================
-
-st.markdown(
-    f'<div class="dashboard-title">⚡ {APP_NAME}</div>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    f'<div class="dashboard-subtitle">{APP_TAGLINE}</div>',
-    unsafe_allow_html=True
-)
+selected_page = st.session_state.top_nav
 
 
 # ==========================================

@@ -18,18 +18,18 @@ def render():
     # ---------------------------------
 
     query = """
-        SELECT
-            district,
-            COUNT(*) AS total_listings,
-            COUNT(DISTINCT operator) AS total_operators,
-            SUM(ac_points) AS total_ac_points,
-            SUM(dc_points) AS total_dc_points,
-            ROUND(AVG(max_power_kw), 2) AS avg_power_kw
-        FROM vw_delhi_core
-        WHERE district IS NOT NULL
-          AND TRIM(district) != ''
-        GROUP BY district
-        ORDER BY total_listings DESC
+    SELECT
+        district,
+        COUNT(*) AS total_listings,
+        COUNT(DISTINCT operator) AS total_operators,
+        COALESCE(SUM(ac_points), 0) AS total_ac_points,
+        COALESCE(SUM(dc_points), 0) AS total_dc_points,
+        ROUND(AVG(max_power_kw), 2) AS avg_power_kw
+    FROM vw_delhi_core
+    WHERE district IS NOT NULL
+      AND TRIM(district) != ''
+    GROUP BY district
+    ORDER BY total_listings DESC
     """
 
     district_data = fetch_data(query)

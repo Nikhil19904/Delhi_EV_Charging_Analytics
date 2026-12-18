@@ -42,22 +42,22 @@ def render():
     # FETCH OPERATOR DATA
     # ======================================
 
-    query = """
-        SELECT
-            operator,
-            COUNT(*) AS total_listings,
-            ROUND(AVG(max_power_kw), 2) AS avg_power_kw,
-            SUM(ac_points) AS total_ac_points,
-            SUM(dc_points) AS total_dc_points
+        query = """
+    SELECT
+        operator,
+        COUNT(*) AS total_listings,
+        ROUND(AVG(max_power_kw), 2) AS avg_power_kw,
+        COALESCE(SUM(ac_points), 0) AS total_ac_points,
+        COALESCE(SUM(dc_points), 0) AS total_dc_points
 
-        FROM vw_delhi_core
+    FROM vw_delhi_core
 
-        WHERE operator IS NOT NULL
-          AND TRIM(operator) != ''
+    WHERE operator IS NOT NULL
+      AND TRIM(operator) != ''
 
-        GROUP BY BINARY operator, operator
+    GROUP BY BINARY operator, operator
 
-        ORDER BY total_listings DESC
+    ORDER BY total_listings DESC
     """
 
     operator_data = fetch_data(query)

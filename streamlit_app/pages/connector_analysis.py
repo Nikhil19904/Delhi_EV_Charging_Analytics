@@ -20,9 +20,14 @@ def render():
     # ======================================
 
     query = """
-        SELECT *
-        FROM vw_delhi_core
-    """
+    SELECT
+        operator,
+        district,
+        connectors,
+        ac_points,
+        dc_points
+    FROM vw_delhi_core
+"""
 
     data = fetch_data(query)
 
