@@ -120,54 +120,50 @@ The repository is organized by project workflow and application responsibilities
 
 ```text
 Delhi_EV_Charging_Analytics/
-│
-├── project-banner.svg
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
 ├── assets/
 │   └── delhi-ev-readme-banner.svg
-│
 ├── data/
-│   ├── raw/
-│   ├── interim/
-│   ├── processed/
-│   └── external/
-│
+│   ├── raw/                 # local source files (not committed)
+│   ├── interim/             # intermediate files (not committed)
+│   ├── processed/           # cleaned analytical files (not committed)
+│   └── external/            # reference/boundary files (not committed)
+├── docs/
+│   └── DATA_SOURCE_AND_LICENCE.md
 ├── notebooks/
 │   ├── Data_Understanding.ipynb
 │   ├── Business_Insights.ipynb
 │   └── Business_Insights.html
-│
+├── reports/
+│   └── Delhi_EV_Charging_Analytics_Professional_Interactive.pdf
 ├── sql/
 │   ├── Business_analysis.sql
 │   └── Backup/
-│
-├── reports/
-│   └── Delhi_EV_Charging_Analytics_Professional_Interactive.pdf
-│
-└── streamlit_app/
-    ├── app.py
-    ├── config.py
-    ├── requirements.txt
-    ├── assets/
-    │   └── screenshots/
-    ├── components/
-    │   ├── __init__.py
-    │   ├── charts.py
-    │   ├── kpi_cards.py
-    │   └── sidebar.py
-    ├── database/
-    │   ├── __init__.py
-    │   └── db_connection.py
-    └── pages/
-        ├── opearator_analysis.py
-        ├── district_analysis.py
-        ├── power_analysis.py
-        ├── connector_analysis.py
-        ├── access_pricing_analysis.py
-        └── network_analysis.py
+│       └── delhi_ev_backup.sql
+├── streamlit_app/
+│   ├── app.py
+│   ├── config.py
+│   ├── requirements.txt
+│   ├── assets/
+│   │   └── screenshots/
+│   ├── components/
+│   │   ├── __init__.py
+│   │   ├── charts.py
+│   │   ├── kpi_cards.py
+│   │   └── sidebar.py
+│   ├── database/
+│   │   ├── __init__.py
+│   │   └── db_connection.py
+│   └── pages/
+│       ├── opearator_analysis.py
+│       ├── district_analysis.py
+│       ├── power_analysis.py
+│       ├── connector_analysis.py
+│       ├── access_pricing_analysis.py
+│       └── network_analysis.py
+├── .gitignore
+├── README.md
+├── requirements.txt
+└── docs/DATA_SOURCE_AND_LICENCE.md
 ```
 
 **Note:** The Executive Overview is implemented in the main `app.py`; the other six analytical pages are maintained as separate page modules. Dataset files and local credentials are not included in the public repository.
@@ -270,7 +266,7 @@ For the detailed provenance record and verification notes, see [`docs/DATA_SOURC
 - A listed station should not automatically be interpreted as currently operational or available to drivers.
 - Listed power ratings and connector information describe infrastructure attributes; they do not represent actual electricity delivered.
 - Access and pricing fields reflect the information available in the source data and may not represent current on-site conditions.
-- The primary merged dataset is attributed to Reclaim Chennai / EV Charge India and published under ODbL v1.0; comply with attribution and share-alike requirements when using adapted database material.
+- The Zenodo record is the project's declared source reference and displays CC BY 4.0. The exact local CSV-to-Zenodo file/version match remains unverified; do not claim a verified file-level match until it has been checked.
 - Individual upstream feeds and the geographic boundary reference may have separate terms; review their source-level conditions before redistributing those materials.
 
 The analysis should be interpreted within the scope and quality of the available infrastructure data.
@@ -304,7 +300,7 @@ The analysis should be interpreted within the scope and quality of the available
 - [ ] Complete final Power BI page reviews and validation
 - [ ] Final Streamlit UI/UX and responsive-layout review
 - [ ] Performance and code-quality review
-- [ ] Add final dashboard screenshots to the repository
+- [x] Add dashboard screenshots to the repository
 - [ ] Final end-to-end documentation and deployment verification
 
 ---
