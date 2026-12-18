@@ -25,9 +25,9 @@ secrets.toml
 .DS_Store
 Thumbs.db
 
-# Raw dataset
-data/raw/
-data/interim/*.csv
+# # Raw dataset
+# data/raw/
+# data/interim/*.csv
 
-# All project datasets and external geographic files
-data/
+# # All project datasets and external geographic files
+# data/
