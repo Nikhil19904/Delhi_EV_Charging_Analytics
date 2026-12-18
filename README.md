@@ -1,6 +1,10 @@
 # Delhi EV Charging Network & Energy Demand Analytics
 
 <p align="center">
+  <img src="./assets/delhi-ev-readme-banner.svg" width="100%" alt="Delhi EV charging network and energy demand analytics visual banner">
+</p>
+
+<p align="center">
   <img src="./project-banner.svg" width="100%" alt="Delhi EV Charging Network and Energy Demand Analytics project banner">
 </p>
 
@@ -107,6 +111,9 @@ Delhi_EV_Charging_Analytics/
 ├── requirements.txt
 ├── .gitignore
 │
+├── assets/
+│   └── delhi-ev-readme-banner.svg
+│
 ├── data/
 │   ├── raw/
 │   ├── interim/
@@ -173,7 +180,7 @@ cd Delhi_EV_Charging_Analytics
 
 ```powershell
 python -m venv venv
-.\venv\Scripts\Activate.ps1
+.\\venv\\Scripts\\Activate.ps1
 ```
 
 ### Step 3 — Install application dependencies
