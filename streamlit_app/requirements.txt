@@ -1,7 +1,8 @@
+# Delhi EV Analytics — Streamlit application runtime
+# Install from the repository root:
+#   python -m pip install -r streamlit_app/requirements.txt
 
-streamlit
-pandas
-numpy
-plotly
-mysql-connector-python
-python-dotenv
+streamlit>=1.40,<2
+pandas>=2.2,<4
+plotly>=5.20,<8
+mysql-connector-python>=9.0,<10
