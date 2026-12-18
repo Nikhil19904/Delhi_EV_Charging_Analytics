@@ -269,7 +269,7 @@ For the detailed provenance record and verification notes, see [`docs/DATA_SOURC
 - The Zenodo record is the project's declared source reference and displays CC BY 4.0. The exact local CSV-to-Zenodo file/version match remains unverified; do not claim a verified file-level match until it has been checked.
 - Individual upstream feeds and the geographic boundary reference may have separate terms; review their source-level conditions before redistributing those materials.
 
-The analysis should be interpreted within the scope and quality of the available infrastructure data.
+The analysis should be interpreted within the scope and quality of the available infrastructure data. See [`docs/ANALYTICS_METRICS_AND_RECONCILIATION.md`](docs/ANALYTICS_METRICS_AND_RECONCILIATION.md) for the reporting cohort, metric definitions and refresh rules.
 
 ---
 
