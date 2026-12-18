@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="./project-banner.svg" width="100%" alt="Delhi EV Charging Network and Energy Demand Analytics project banner">
+  <!-- <img src="./project-banner.svg" width="100%" alt="Delhi EV Charging Network and Energy Demand Analytics project banner"> -->
 </p>
 
 <p align="center">
