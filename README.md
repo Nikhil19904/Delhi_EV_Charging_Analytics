@@ -97,6 +97,21 @@ The Streamlit application provides a dark-themed interactive interface connected
 
 Dashboard figures are calculated from the available analytical records and database view. Filters help users explore the data by relevant dimensions.
 
+### Dashboard Preview
+
+Explore the key pages of the interactive Streamlit dashboard. The screenshots below show the interface and sample analytical views; values reflect the available infrastructure dataset.
+
+<table>
+  <tr>
+    <td width="50%"><strong>Executive Overview</strong><br><img src="streamlit_app/assets/screenshots/exective-overview.png" alt="Executive Overview dashboard" width="100%"><br><sub>High-level infrastructure KPIs and dashboard filters.</sub></td>
+    <td width="50%"><strong>Connector Analysis</strong><br><img src="streamlit_app/assets/screenshots/image.png" alt="Connector Analysis dashboard" width="100%"><br><sub>Connector-type distribution and AC/DC charging-point snapshot.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><strong>Access & Pricing Analysis</strong><br><img src="streamlit_app/assets/screenshots/network-analysis.png" alt="Access and Pricing Analysis dashboard" width="100%"><br><sub>Access categories and available pricing information.</sub></td>
+    <td width="50%"><strong>Network Analysis</strong><br><img src="streamlit_app/assets/screenshots/download.png" alt="Network Analysis dashboard" width="100%"><br><sub>Network-level listing distribution and share.</sub></td>
+  </tr>
+</table>
+
 ---
 
 ## 6. Repository Structure
