@@ -235,9 +235,32 @@ streamlit run streamlit_app/app.py
 
 ---
 
-## 8. Dataset Sources & Licensing
+## 8. Dataset Sources, Attribution & Licensing
 
-Dataset provenance and reuse conditions are tracked in [`docs/DATA_SOURCE_AND_LICENCE.md`](docs/DATA_SOURCE_AND_LICENCE.md). The original publisher, download URL and licence for the primary `charging_stations.csv` source still require confirmation; therefore, redistribution and commercial-use permissions have **not** been assumed. The notebook also references the [DataMeet Maps repository](https://github.com/datameet/maps) for the `States/Admin2.shp` boundary reference; verify its current licence and attribution terms before redistributing that boundary data.
+### Primary EV charging-station dataset
+
+The primary dataset used for this project is attributed to the **India EV Charging Stations** merged dataset maintained by **Reclaim Chennai / EV Charge India**.
+
+- **Dataset repository:** [reclaimchennai/india-ev-charging-dataset](https://github.com/reclaimchennai/india-ev-charging-dataset)
+- **CSV file:** [data/charging_stations.csv](https://github.com/reclaimchennai/india-ev-charging-dataset/blob/main/data/charging_stations.csv)
+- **Source documentation:** [SOURCES.md](https://github.com/reclaimchennai/india-ev-charging-dataset/blob/main/SOURCES.md)
+- **Licence:** [Open Database License (ODbL) v1.0](https://github.com/reclaimchennai/india-ev-charging-dataset/blob/main/LICENSE)
+- **Maintainer attribution:** EV Charge India dataset — [ev.reclaim.city](https://ev.reclaim.city), maintained by Reclaim Chennai.
+- **Published snapshot described by source:** 1 December 2026; 30,601 merged station records across India.
+
+The source repository reports 30,601 records overall and 1,070 records for NCT of Delhi. These figures match the corresponding row counts used in this project and make this the identified source for the dataset. The exact local CSV file has not been byte-for-byte compared with the upstream file, so small differences from cleaning, column selection or snapshot updates may exist.
+
+**Attribution statement**
+
+> EV Charge India dataset — ev.reclaim.city, maintained by Reclaim Chennai. The dataset incorporates information from MG eHUB, BESCOM EV Mithra, ChargeZone, Kia/Numocity, Ather Grid, chargeMOD, Electriva, Relux Electric, Bolt.Earth, OpenChargeMap, OpenStreetMap contributors and MeeTicket. See the upstream [SOURCES.md](https://github.com/reclaimchennai/india-ev-charging-dataset/blob/main/SOURCES.md) for source-level attribution.
+
+**ODbL obligations:** The upstream repository publishes its merged database under ODbL v1.0. When publicly using or redistributing an adapted database, provide the required attribution, make the applicable licence clear, and comply with the ODbL share-alike requirements. Individual upstream feeds may have their own terms; consult the source-level documentation before separately redistributing source material.
+
+### Geographic boundary reference
+
+The data-understanding notebook also references the [DataMeet Maps repository](https://github.com/datameet/maps) for the `States/Admin2.shp` boundary reference. Check the applicable file-level licence and attribution terms before redistributing that boundary data.
+
+For the detailed provenance record and verification notes, see [`docs/DATA_SOURCE_AND_LICENCE.md`](docs/DATA_SOURCE_AND_LICENCE.md).
 
 ## 9. Data Notes & Limitations
 
@@ -247,7 +270,8 @@ Dataset provenance and reuse conditions are tracked in [`docs/DATA_SOURCE_AND_LI
 - A listed station should not automatically be interpreted as currently operational or available to drivers.
 - Listed power ratings and connector information describe infrastructure attributes; they do not represent actual electricity delivered.
 - Access and pricing fields reflect the information available in the source data and may not represent current on-site conditions.
-- Source attribution, licensing and redistribution permissions should be checked before redistributing the original dataset.
+- The primary merged dataset is attributed to Reclaim Chennai / EV Charge India and published under ODbL v1.0; comply with attribution and share-alike requirements when using adapted database material.
+- Individual upstream feeds and the geographic boundary reference may have separate terms; review their source-level conditions before redistributing those materials.
 
 The analysis should be interpreted within the scope and quality of the available infrastructure data.
 
