@@ -248,11 +248,3 @@ SELECT
 FROM vw_delhi_core
 GROUP BY BINARY operator
 ORDER BY operator;
-
-SELECT
-    operator,
-    HEX(operator) AS operator_hex,
-    COUNT(*) AS total_listings
-FROM vw_delhi_core
-GROUP BY BINARY operator
-ORDER BY operator;
