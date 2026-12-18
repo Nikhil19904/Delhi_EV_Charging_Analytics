@@ -128,7 +128,8 @@ Delhi_EV_Charging_Analytics/
 │   ├── processed/           # cleaned analytical files (not committed)
 │   └── external/            # reference/boundary files (not committed)
 ├── docs/
-│   └── DATA_SOURCE_AND_LICENCE.md
+│   ├── DATA_SOURCE_AND_LICENCE.md
+│   └── ANALYTICS_METRICS_AND_RECONCILIATION.md
 ├── notebooks/
 │   ├── Data_Understanding.ipynb
 │   ├── Business_Insights.ipynb
@@ -166,7 +167,7 @@ Delhi_EV_Charging_Analytics/
 └── docs/DATA_SOURCE_AND_LICENCE.md
 ```
 
-**Note:** The Executive Overview is implemented in the main `app.py`; the other six analytical pages are maintained as separate page modules. Dataset files and local credentials are not included in the public repository.
+**Notes:** The Executive Overview is implemented in the main `app.py`; the other six analytical pages are maintained as separate page modules. Dataset files and local credentials are not included in the public repository. `Business_Insights.html` is a generated notebook export and must be regenerated after refreshing the `.ipynb` before sharing it as current.
 
 ---
 
