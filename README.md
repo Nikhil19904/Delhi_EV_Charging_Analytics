@@ -235,7 +235,11 @@ streamlit run streamlit_app/app.py
 
 ---
 
-## 8. Data Notes & Limitations
+## 8. Dataset Sources & Licensing
+
+Dataset provenance and reuse conditions are tracked in [`docs/DATA_SOURCE_AND_LICENCE.md`](docs/DATA_SOURCE_AND_LICENCE.md). The original publisher, download URL and licence for the primary `charging_stations.csv` source still require confirmation; therefore, redistribution and commercial-use permissions have **not** been assumed. The notebook also references the [DataMeet Maps repository](https://github.com/datameet/maps) for the `States/Admin2.shp` boundary reference; verify its current licence and attribution terms before redistributing that boundary data.
+
+## 9. Data Notes & Limitations
 
 - The original source dataset contains 30,601 records; the Delhi subset contains 1,070 records.
 - The SQL analytical core view contains 1,060 records.
@@ -249,7 +253,7 @@ The analysis should be interpreted within the scope and quality of the available
 
 ---
 
-## 9. Project Deliverables
+## 10. Project Deliverables
 
 - Data understanding and business insights notebooks.
 - SQL business analysis queries.
@@ -259,7 +263,7 @@ The analysis should be interpreted within the scope and quality of the available
 
 ---
 
-## 10. Current Project Status
+## 11. Current Project Status
 
 ### Completed components
 
@@ -281,7 +285,7 @@ The analysis should be interpreted within the scope and quality of the available
 
 ---
 
-## 11. Project Report
+## 12. Project Report
 
 The detailed project report is available here:
 
@@ -289,6 +293,6 @@ The detailed project report is available here:
 
 ---
 
-## 12. Disclaimer
+## 13. Disclaimer
 
 This is an independent data analytics learning and portfolio project. It is not an official report from the Government of Delhi, any public authority or an EV charging network operator. The observations are based on the available dataset and should not be treated as confirmation of live station status, actual charging activity or energy demand.
